@@ -1,0 +1,3 @@
+import type { Metadata } from "next"; import { Capa } from "@/components/ui"; import { Ferramentas } from "@/components/ferramentas";
+export const metadata: Metadata = { title: "Ferramentas", description: "Verificador de sites, força e vazamento de senha, gerador, analisador de link, calculadora CVSS e conferência de arquivo.", alternates: { canonical: "/ferramentas" } };
+export default function P() { return <><Capa foto="matriz" t="Ferramentas abertas" p="Seis ferramentas para usar agora, sem cadastro. O que pode ser feito no seu aparelho não sai dele." mig={[["Ferramentas", "/ferramentas"]]} /><section className="sec"><div className="cont"><Ferramentas /></div></section></>; }

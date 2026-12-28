@@ -1,0 +1,2 @@
+import { casa } from "@/lib/c/casa"; export const dynamic = "force-static"; export const revalidate = 86400;
+export function GET() { return new Response(`Contact: mailto:${casa.email}\nExpires: ${new Date(Date.now() + 180 * 864e5).toISOString()}\nPreferred-Languages: pt-BR, en\nCanonical: ${casa.url}/.well-known/security.txt\nPolicy: ${casa.url}/legal/seguranca\n`, { headers: { "content-type": "text/plain; charset=utf-8" } }); }

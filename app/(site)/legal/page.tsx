@@ -1,0 +1,3 @@
+import type { Metadata } from "next"; import { Capa, Cartao, dia } from "@/components/ui"; import { LEGAL, LEGAL_VERSAO } from "@/lib/legal";
+export const metadata: Metadata = { title: "Documentos", description: "Privacidade, termos, cookies e segurança do serviço.", alternates: { canonical: "/legal" } };
+export default function P() { return <><Capa foto="reuniao" t="Documentos do site" p={`Versão de ${dia(LEGAL_VERSAO)}.`} mig={[["Documentos", "/legal"]]} /><section className="sec"><div className="cont g3">{LEGAL.map((d) => <Cartao key={d.id} href={`/legal/${d.id}`} t={d.nome} p={d.resumo} />)}</div></section></>; }

@@ -1,0 +1,34 @@
+"use client";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import Link from "next/link"; import { useRef, useState, type FormEvent, type PointerEvent } from "react";
+import { api } from "@/lib/api"; import type { Leitura } from "@/lib/tipos"; import { Anel, Titulo } from "./efeitos"; import { Certos } from "./ui";
+export function FotoHeroi() {
+  const [o, so] = useState<{ x: number; y: number; k: number }[]>([]), ult = useRef(0);
+  const [d, sd] = useState(""), [r, sr] = useState<Leitura | null>(null), [e, se] = useState(""), [vai, sv] = useState(false);
+  const onda = (ev: PointerEvent<HTMLDivElement>) => { const t = Date.now(); if (t - ult.current < 420 || (ev.target as Element).closest(".mini")) return; ult.current = t; const b = ev.currentTarget.getBoundingClientRect(); so((l) => [...l.slice(-4), { x: ev.clientX - b.left, y: ev.clientY - b.top, k: t }]); };
+  async function envia(ev: FormEvent) { ev.preventDefault(); se(""); sr(null); sv(true); try { sr(await api("verificar", { dominio: d })); } catch (x) { se((x as Error).message); } sv(false); }
+  const ruins = r?.itens.filter((i) => i.estado === "falha").length ?? 0;
+  return <div className="foto" onPointerMove={onda} onPointerDown={onda}><img src="/fotos/datacenter.webp" alt="Duas mulheres com notebooks entre os corredores de um centro de dados" fetchPriority="high" />
+    <svg className="mira" viewBox="0 0 200 200" fill="none" stroke="currentColor" aria-hidden><g strokeWidth=".6"><circle cx="100" cy="100" r="96" strokeDasharray="2 4" /><path d="M100 4v10M100 186v10M4 100h10M186 100h10" strokeWidth="1.4" /></g><g strokeWidth="1.2"><circle cx="100" cy="100" r="80" strokeDasharray="60 22 8 22" /></g><g strokeWidth="2.4"><circle cx="100" cy="100" r="62" strokeDasharray="34 96" /><circle cx="100" cy="38" r="2.5" fill="currentColor" /></g></svg>
+    {o.map((x) => <span key={x.k} className="onda" style={{ left: x.x, top: x.y }} />)}
+    <div className="mini"><form onSubmit={envia}><div style={{ flex: 1, minWidth: 0 }}><label htmlFor="hd">Como está o seu site hoje?</label><div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}><input id="hd" value={d} onChange={(x) => sd(x.target.value)} placeholder="exemplo.com.br" required autoCapitalize="none" autoCorrect="off" spellCheck={false} style={{ flex: "1 1 170px", height: 50 }} /><button className="bt p" disabled={vai}>{vai ? "Lendo…" : "Verificar"}</button></div></div></form>
+      <div role="status">{e && <p className="erro" style={{ marginTop: 12 }}>{e}</p>}{r && <div className="sai"><Anel parte={r.nota / 100} meio={r.nota} tam={64} /><span>{ruins ? `${ruins} ponto${ruins > 1 ? "s" : ""} para corrigir.` : "Nada grave na leitura."} <Link className="lk" href={`/ferramentas?site=${encodeURIComponent(d)}`}>Ver a leitura completa</Link></span></div>}</div></div></div>;
+}
+export function Sanfona({ itens }: { itens: { id: string; nome: string; texto: string; foto: string; href: string }[] }) {
+  const [a, sa] = useState(0);
+  return <div className="sanf">{itens.map((s, i) => <article key={s.id} className={a === i ? "on" : ""} onMouseEnter={() => matchMedia("(min-width:1181px) and (hover:hover)").matches && sa(i)}><button className="cabeca" aria-expanded={a === i} onClick={() => sa(i)}><span className="num" aria-hidden>0{i + 1}</span><h3>{s.nome}</h3></button><div className="corpo"><div><p>{s.texto}</p><Link href={s.href} aria-label={`Ver ${s.nome}`}><ArrowUpRight /></Link></div><img src={`/fotos/${s.foto}.webp`} alt="" loading="lazy" /></div></article>)}</div>;
+}
+export function Abas({ itens }: { itens: { n: string; p: string; l: string[] }[] }) { const [a, sa] = useState(0); return <><div className="abas" role="tablist">{itens.map((x, i) => <button key={x.n} role="tab" id={`ab${i}`} aria-selected={a === i} aria-controls="abp" onClick={() => sa(i)}>{x.n}</button>)}</div><div role="tabpanel" id="abp" aria-labelledby={`ab${a}`} key={a} style={{ animation: "entra .45s" }}><p>{itens[a].p}</p><Certos c2 l={itens[a].l} /></div></>; }
+export function Carrossel({ itens, s, t }: { s: string; t: string; itens: { href: string; foto: string; tema: string; nome: string }[] }) {
+  const r = useRef<HTMLDivElement>(null); const vai = (d: number) => r.current?.scrollBy({ left: d * 474, behavior: "smooth" });
+  return <><div className="cont lin"><div><span className="sobre-t">{s}</span><Titulo t={t} /></div><div className="setas"><button onClick={() => vai(-1)} aria-label="Anterior"><ChevronLeft /></button><button onClick={() => vai(1)} aria-label="Próximo"><ChevronRight /></button></div></div><div className="trilho" ref={r} tabIndex={0} role="region" aria-label={t}>{itens.map((c) => <Link key={c.href} href={c.href} className="cart"><img src={`/fotos/${c.foto}.webp`} alt="" loading="lazy" /><span className="ir" aria-hidden><ArrowUpRight size={32} /></span><div className="leg"><small>{c.tema}</small><h4>{c.nome}</h4></div></Link>)}</div></>;
+}
+const LEIS = [
+  { t: "Os agentes de tratamento devem adotar medidas de segurança, técnicas e administrativas aptas a proteger os dados pessoais de acessos não autorizados […]", q: "LGPD, artigo 46", f: "Lei 13.709/2018", h: "/normas/lgpd", k: "Proteger é dever", foto: "reuniao" },
+  { t: "O tratamento de dados pessoais será irregular quando deixar de observar a legislação ou quando não fornecer a segurança que o titular dele pode esperar […]", q: "LGPD, artigo 44", f: "Lei 13.709/2018", h: "/normas/lgpd", k: "Sem segurança, irregular", foto: "escritorio" },
+  { t: "O provedor de aplicações deverá manter os registros de acesso sob sigilo, em ambiente controlado e de segurança, pelo prazo de 6 meses.", q: "Marco Civil, artigo 15", f: "Lei 12.965/2014, trecho resumido", h: "/normas/marco-civil", k: "Guardar por seis meses", foto: "servidores" },
+];
+export function Leis() {
+  const [a, sa] = useState(0), l = LEIS[a]; const vai = (d: number) => sa((a + d + LEIS.length) % LEIS.length);
+  return <div className="cont duo"><div><div className="lin" style={{ margin: 0 }}><div style={{ maxWidth: 440 }}><span className="sobre-t">O que diz a lei</span><Titulo t="Segurança já é obrigação" /></div><div className="setas"><button onClick={() => vai(-1)} aria-label="Lei anterior"><ChevronLeft /></button><button onClick={() => vai(1)} aria-label="Próxima lei"><ChevronRight /></button></div></div><p className="txt" key={a} aria-live="polite">{l.t}</p><p className="quem">{l.q} <small>/ {l.f}</small></p><p style={{ marginTop: 14 }}><Link href={l.h} style={{ color: "#a9c6ff", textDecoration: "underline", textUnderlineOffset: 4 }}>Ler a explicação</Link></p></div><div className="cita"><img key={l.foto} src={`/fotos/${l.foto}.webp`} alt="" loading="lazy" style={{ animation: "entra .6s" }} /><i aria-hidden><Quote fill="currentColor" size={38} /></i><div className="inc">{l.k}</div></div></div>;
+}

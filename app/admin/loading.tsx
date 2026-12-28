@@ -1,0 +1,1 @@
+export default function C() { return <div className="gd" role="status" aria-label="Carregando">{["s2", "", "", "s2", "s2"].map((c, i) => <div key={i} className={`tl ${c}`} style={{ minHeight: 200, opacity: 0.5 }} />)}</div>; }

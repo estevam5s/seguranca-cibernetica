@@ -1,0 +1,3 @@
+import type { Metadata } from "next"; import { Capa } from "@/components/ui"; import { Consulta } from "@/components/consulta";
+export const metadata: Metadata = { title: "O que vale para mim?", description: "Oito perguntas para descobrir quais leis e normas de segurança se aplicam à sua organização.", alternates: { canonical: "/consulta-conformidade" } };
+export default function P() { return <><Capa foto="celular" t="O que vale para mim?" p="Oito perguntas de sim ou não. As respostas ficam no seu aparelho e a lista sai na hora." mig={[["Normas", "/normas"], ["Consulta", "/consulta-conformidade"]]} /><section className="sec"><div className="cont" style={{ maxWidth: 920 }}><Consulta /></div></section></>; }

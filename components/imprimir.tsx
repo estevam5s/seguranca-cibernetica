@@ -1,0 +1,1 @@
+"use client"; import { Printer } from "lucide-react"; export const Imprimir = ({ r = "Imprimir ou salvar em PDF" }: { r?: string }) => <button className="bt p bot nao-imprime" onClick={() => print()}><Printer size={18} aria-hidden />{r}</button>;

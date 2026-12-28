@@ -1,0 +1,3 @@
+import type { Norma } from "./c/normas"; type R = { norma: string; controle: string; situacao: string };
+/** Sim vale 1, em parte vale meio, sem resposta vale zero. "Não se aplica" sai da conta. */
+export function indice(n: Norma, r: R[]) { const c = r.filter((x) => x.norma === n.id && n.controles.some(([i]) => i === x.controle)); const q = (s: string) => c.filter((x) => x.situacao === s).length; const base = n.controles.length - q("na"); return { feitos: c.length, sim: q("sim"), parcial: q("parcial"), nao: q("nao"), na: q("na"), pct: base ? Math.round(((q("sim") + q("parcial") / 2) / base) * 100) : 0 }; }

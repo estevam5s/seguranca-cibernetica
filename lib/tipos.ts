@@ -1,0 +1,13 @@
+export type Eu = { id: string; nome: string; email: string; papel: "cliente" | "admin"; empresa: string | null; telefone: string | null; totp: boolean; pendente: boolean; avisos: number };
+export type Sev = "critica" | "alta" | "media" | "baixa";
+export type Estado = "bom" | "atencao" | "falha" | "info";
+export type Item = { id: string; grupo: string; titulo: string; estado: Estado; detalhe: string; correcao?: string; peso: number; sev?: Sev };
+export type Leitura = { nota: number; itens: Item[]; dados: { ip?: string; endereco?: string; tls?: string; expira?: string; emissor?: string; servidor?: string; tempo?: number }; criado_em?: string };
+export type Pedido = { id: string; protocolo: string; usuario_id: string | null; tipo: string; nome: string; email: string; empresa: string | null; telefone: string | null; mensagem: string; dados: Record<string, unknown>; situacao: string; criado_em: string; atualizado_em: string };
+export type Achado = { id: string; site_id: string | null; chave: string | null; titulo: string; severidade: Sev; cvss: number | null; vetor: string | null; descricao: string | null; correcao: string | null; situacao: string; prazo: string | null; criado_em: string; corrigido_em: string | null };
+export type Incidente = { id: string; titulo: string; tipo: string; severidade: Sev; dados_pessoais: boolean; descricao: string | null; situacao: string; passos: number[]; percebido_em: string; criado_em: string; encerrado_em: string | null };
+export const SEV: Record<Sev, string> = { critica: "Crítica", alta: "Alta", media: "Média", baixa: "Baixa" };
+export const SIT_PEDIDO: Record<string, string> = { novo: "Novo", em_analise: "Em análise", aguardando: "Aguardando você", proposta: "Proposta enviada", concluido: "Concluído", recusado: "Recusado" };
+export const SIT_ACHADO: Record<string, string> = { aberto: "Aberto", em_correcao: "Em correção", corrigido: "Corrigido", aceito: "Risco aceito" };
+export const SIT_INC: Record<string, string> = { aberto: "Aberto", contido: "Contido", encerrado: "Encerrado" };
+export const TIPO_PEDIDO: Record<string, string> = { contato: "Contato", teste: "Teste de invasão", orcamento: "Orçamento", conformidade: "Conformidade", incidente: "Incidente" };

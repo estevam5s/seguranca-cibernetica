@@ -1,0 +1,3 @@
+import type { Metadata } from "next"; import { Capa } from "@/components/ui"; import { Acompanhar } from "@/components/formularios"; import { SIT_PEDIDO } from "@/lib/tipos";
+export const metadata: Metadata = { title: "Acompanhar pedido", robots: { index: false } };
+export default function P() { return <><Capa foto="celular" t="Acompanhar um pedido" p="Use o protocolo e o mesmo e-mail do pedido." mig={[["Acompanhar", "/acompanhar"]]} /><section className="sec branco"><div className="cont" style={{ maxWidth: 900 }}><div className="cx-b"><Acompanhar sit={SIT_PEDIDO} /></div></div></section></>; }

@@ -1,0 +1,2 @@
+"use client"; import "./(site)/site.css";
+export default function E({ reset }: { reset: () => void }) { return <div className="site" style={{ display: "grid", placeItems: "center", padding: 24 }}><main className="cx-b" style={{ maxWidth: 560, display: "grid", gap: 20, justifyItems: "start" }}><h1>Algo falhou aqui</h1><p>O erro foi do sistema, não seu. Tente de novo em instantes.</p><button className="bt p" onClick={reset}>Tentar de novo</button></main></div>; }

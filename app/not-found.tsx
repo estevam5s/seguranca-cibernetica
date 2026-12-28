@@ -1,0 +1,2 @@
+import "./(site)/site.css"; import { Bt, Marca } from "@/components/ui";
+export default function N() { return <div className="site" style={{ display: "grid", placeItems: "center", padding: 24 }}><main className="cx-b" style={{ maxWidth: 620, display: "grid", gap: 22, justifyItems: "start" }}><Marca /><h1>Esta página não existe</h1><p>O endereço pode ter mudado na versão nova do site. A busca, no alto da página inicial, encontra o assunto.</p><Bt href="/">Ir para o início</Bt></main></div>; }

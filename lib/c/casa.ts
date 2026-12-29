@@ -1,4 +1,4 @@
-export const casa = { nome: "CyberSec Pro", url: process.env.NEXT_PUBLIC_SITE || "https://seguranca-cibernetica.vercel.app", email: "contato@estevamsouza.com.br", cidade: "Florianópolis, SC",
+export const casa = { nome: "CyberSec Pro", url: process.env.NEXT_PUBLIC_SITE || "https://seguranca.ltdestacio.com.br", email: "contato@estevamsouza.com.br", cidade: "Florianópolis, SC",
   frase: "Segurança da informação explicada, medida e acompanhada em português." };
 export const menu: { n: string; h?: string; s?: [string, string, string][] }[] = [
   { n: "Início", h: "/" }, { n: "Sobre", h: "/sobre" },

@@ -1,6 +1,6 @@
 <p align="center"><img src="public/brand/logo.svg" width="72" alt="CyberSec Pro"></p>
 <h1 align="center">CyberSec Pro</h1>
-<p align="center">Segurança da informação explicada, medida e acompanhada em português.<br><a href="https://seguranca-cibernetica.vercel.app">seguranca-cibernetica.vercel.app</a></p>
+<p align="center">Segurança da informação explicada, medida e acompanhada em português.<br><a href="https://seguranca.ltdestacio.com.br">seguranca.ltdestacio.com.br</a></p>
 
 Projeto do Laboratório de Transformação Digital (LTD) da Estácio Florianópolis. As pessoas que fizeram estão em [AUTORES.md](AUTORES.md).
 
@@ -46,6 +46,6 @@ Mudou lei, prazo ou norma em `lib/c`: trocar também a fonte. Mudou `lib/legal.t
 
 ## Segurança
 
-Senhas com scrypt, segunda etapa por aplicativo, sessão em cookie `__Host-` e limite de tentativas no banco. Para avisar uma falha: [`/.well-known/security.txt`](https://seguranca-cibernetica.vercel.app/.well-known/security.txt).
+Senhas com scrypt, segunda etapa por aplicativo, sessão em cookie `__Host-` e limite de tentativas no banco. Para avisar uma falha: [`/.well-known/security.txt`](https://seguranca.ltdestacio.com.br/.well-known/security.txt).
 
 Licença MIT.
